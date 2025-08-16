@@ -289,3 +289,4 @@ __pycache__/
 *.xsd.cs
 **/Source/appsettings.json
 
+/TaskTracker/Source/Tracker.json

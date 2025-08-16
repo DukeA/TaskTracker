@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 using TaskTracker.options;
 using TaskTracker.Source.TaskActions;
+using TaskTracker.Source.FileHandler;
 
 
 namespace TaskTracker
@@ -54,7 +55,10 @@ namespace TaskTracker
 
             Configure<TaskTrackerOptions>(TaskTrackerOptions.SectionName);
 
+            services.AddTransient<IFileHandler, FileHandler>();
+
             services.AddTransient<ITaskTrackActions, TaskTrackActions>();
+
 
             services.AddTransient<App>();
 

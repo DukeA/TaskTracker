@@ -7,13 +7,23 @@ namespace TaskTracker.Source.TaskActions;
 
 public interface ITaskTrackActions
 {
-    public Task AddTask(string args);
+    public void AddTask(string args);
 
-    public Task UpdateTask(string args);
+    public void UpdateTask(string[] args);
 
-    public Task DeleteTask(string args);
+    public void DeleteTask(int args);
 
-    public Task MarkTaskInProgress(string args);
+    public void MarkTaskInProgress(int args);
 
-    public Task MarkTaskAsDone(string args);
+    public void MarkTaskAsDone(int args);
+
+    public string PrintList();
+
+    public string PrintListDone();
+
+    public string PrintListTodo();
+
+    public string PrintInProgress();
+
+    public string PrintHelp();
 }
