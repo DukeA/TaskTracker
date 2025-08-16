@@ -15,13 +15,14 @@ public class App(ILogger<TaskTrackActions> _logger, IOptions<TaskTrackerOptions>
     public ITaskTrackActions _TrackTask;
     public ILogger _logger;
 
-    public App(ITaskTrackActions trackTask, )
-    {
-        _TrackTask = trackTask;
-    }
-
     public async Task Execute(string[] args)
     {
+        _TrackTask = new TaskTrackActions();
+        if (args.Length < 0)
+            return;
+        Menu(args);
+        _logger.LogInformation("Finished");
+        await Task.CompletedTask;
 
     }
 

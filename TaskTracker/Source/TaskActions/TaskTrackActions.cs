@@ -11,4 +11,29 @@ public class TaskTrackActions : ITaskTrackActions
     {
 
     }
+
+    public Task AddTask(string args)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task DeleteTask(string args)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task MarkTaskAsDone(string args)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task MarkTaskInProgress(string args)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task UpdateTask(string args)
+    {
+        throw new NotImplementedException();
+    }
 }
