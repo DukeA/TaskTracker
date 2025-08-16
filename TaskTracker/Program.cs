@@ -27,7 +27,7 @@ namespace TaskTracker
 
             services.AddSingleton<IConfiguration>(_ =>
             new ConfigurationBuilder()
-            .AddJsonFile(Path.Combine(Directory.GetCurrentDirectory().Split("\\bin")[0], "ExpenseTracker/Source/appsettings.json"), optional: false)
+            .AddJsonFile(Path.Combine(Directory.GetCurrentDirectory().Split("\\bin")[0], "TaskTracker/Source/appsettings.json"), optional: false)
             .AddEnvironmentVariables()
             .Build());
 
@@ -58,7 +58,6 @@ namespace TaskTracker
             services.AddTransient<IFileHandler, FileHandler>();
 
             services.AddTransient<ITaskTrackActions, TaskTrackActions>();
-
 
             services.AddTransient<App>();
 

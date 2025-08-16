@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TaskTracker.options;
 using TaskTracker.Source.FileHandler;
+using TaskTracker.Source.Model;
 using TaskTracker.Source.Options;
 using TaskTracker.Source.TaskActions;
 
@@ -9,19 +10,17 @@ namespace TaskTracker;
 
 public class App
 {
-    public static ITaskTrackActions? TrackActions;
-    public FileHandler? _handler;
-    public ITaskTrackActions? _TrackTask;
-    public ILogger? _logger;
+    public ITaskTrackActions _trackTask;
+    public ILogger _logger;
 
     public App(ILogger<TaskTrackActions> _logger, IOptions<TaskTrackerOptions> options)
     {
-
+        var _handler = new FileHandler(options, _logger);
+        _trackTask = new TaskTrackActions(_handler, _logger);
     }
 
     public async Task Execute(string[] args)
     {
-        _TrackTask = new TaskTrackActions(_handler, _logger);
         if (args.Length < 0)
             return;
         Menu(args);
@@ -57,25 +56,33 @@ public class App
         }
         else if (args[0].Contains(TaskActions.Help))
         {
-            _TrackTask!.PrintHelp();
+            _trackTask!.PrintHelp();
         }
     }
 
     private void HandleAddTask(string[] args)
     {
-        _TrackTask!.AddTask(args[1]);
+        try
+        {
+            _trackTask!.AddTask(args[1]);
+        }
+        catch (Exception exp)
+        {
+            _logger.LogError(exp.Message);
+        }
+
     }
 
     private void HandleUpdateTask(string[] args)
     {
-        _TrackTask!.UpdateTask(args);
+        _trackTask!.UpdateTask(args);
     }
 
     private void HandleDeleteTask(string[] args)
     {
         if (int.TryParse(args[1], out int result))
         {
-            _TrackTask!.DeleteTask(result);
+            _trackTask!.DeleteTask(result);
         }
     }
 
@@ -83,7 +90,7 @@ public class App
     {
         if (int.TryParse(args[1], out int result))
         {
-            _TrackTask!.DeleteTask(result);
+            _trackTask!.MarkTaskInProgress(result);
         }
     }
 
@@ -91,27 +98,31 @@ public class App
     {
         if (int.TryParse(args[1], out int result))
         {
-            _TrackTask!.DeleteTask(result);
+            _trackTask!.MarkTaskAsDone(result);
         }
     }
 
     private void RenderListMenu(string[] args)
     {
-        if (args.Length == 0)
+        if (args.Length == 1)
         {
-            Console.Write(_TrackTask!.PrintList());
+            Console.WriteLine("All Tasks");
+            Console.Write(_trackTask!.PrintList());
         }
         else if (args[1].Contains(TaskActions.Done))
         {
-            Console.Write(_TrackTask!.PrintListDone());
+            Console.WriteLine("All Tasks, with Done");
+            Console.Write(_trackTask!.PrintList(TaskState.Done));
         }
         else if (args[1].Contains(TaskActions.Todo))
         {
-            Console.Write(_TrackTask!.PrintListTodo());
+            Console.WriteLine("All Tasks, with Todo");
+            Console.Write(_trackTask!.PrintList(TaskState.Created));
         }
         else if (args[1].Contains(TaskActions.InProgress))
         {
-            Console.Write(_TrackTask!.PrintInProgress());
+            Console.WriteLine("All Tasks, with INprogress");
+            Console.Write(_trackTask!.PrintList(TaskState.InProgress));
         }
     }
 }

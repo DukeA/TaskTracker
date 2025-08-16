@@ -14,39 +14,45 @@ public class FileHandler : IFileHandler
 {
     public ILogger _logger;
 
-    public string _FilePath;
+    public static string? _filePath;
 
     public FileHandler(IOptions<TaskTrackerOptions> options, ILogger logger)
     {
-        _FilePath = options.Value.Path;
+        _filePath = options.Value.Path;
         _logger = logger;
     }
 
-    public List<T> ReadFile<T>()
+    public T ReadFromFile<T>()
     {
         try
         {
-            string fileData = File.ReadAllText(_FilePath);
-            var items = JsonSerializer.Deserialize<List<T>>(fileData);
-            return items!;
+            string json = File.ReadAllText(_filePath);
+            var options = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
+            return JsonSerializer.Deserialize<T>(json, options);
         }
         catch (Exception exp)
         {
-            _logger.LogError(exp, "Error reading file at {FilePath}", _FilePath);
-            return new List<T>();
+            _logger.LogError("Exception Message{exp}", exp.Message);
+            return default;
         }
+
     }
 
-    public void WriteToFile<T>(List<T> items)
+    public void WriteToFile<T>(T data)
     {
         try
         {
-            var item = JsonSerializer.Serialize(items);
-            File.WriteAllText(_FilePath, item);
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(data, options);
+            File.WriteAllText(_filePath, json);
         }
         catch (Exception exp)
         {
-            _logger.LogError(exp, "Error Could not Write to File {exp}", _FilePath);
+            _logger.LogError("Exception Message{exp}", exp.Message);
         }
+
     }
 }

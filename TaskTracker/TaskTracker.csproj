@@ -21,4 +21,10 @@
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="9.0.7" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

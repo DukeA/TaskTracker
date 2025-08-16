@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using TaskTracker.Source.Model;
 
 namespace TaskTracker.Source.TaskActions;
 
@@ -11,19 +12,15 @@ public interface ITaskTrackActions
 
     public void UpdateTask(string[] args);
 
-    public void DeleteTask(int args);
+    public void DeleteTask(int id);
 
-    public void MarkTaskInProgress(int args);
+    public void MarkTaskInProgress(int id);
 
-    public void MarkTaskAsDone(int args);
+    public void MarkTaskAsDone(int id);
 
     public string PrintList();
 
-    public string PrintListDone();
-
-    public string PrintListTodo();
-
-    public string PrintInProgress();
+    public string PrintList(TaskState state);
 
     public string PrintHelp();
 }
